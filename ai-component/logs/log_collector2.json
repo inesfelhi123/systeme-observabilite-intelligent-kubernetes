@@ -1,0 +1,94 @@
+{
+  "resourceLogs": [
+    {
+      "resource": {
+        "attributes": [
+          {
+            "key": "process.pid",
+            "value": { "intValue": "1" }
+          },
+          {
+            "key": "process.executable.name",
+            "value": { "stringValue": "node" }
+          },
+          {
+            "key": "process.executable.path",
+            "value": { "stringValue": "/usr/bin/node" }
+          },
+          {
+            "key": "service.instance.id",
+            "value": { "stringValue": "86e67bd3-bfe9-45b5-afe7-6e2816f290d2" }
+          },
+          {
+            "key": "host.name",
+            "value": { "stringValue": "recommendationservice-12345" }
+          },
+          {
+            "key": "service.name",
+            "value": { "stringValue": "recommendationservice" }
+          },
+          {
+            "key": "telemetry.sdk.name",
+            "value": { "stringValue": "opentelemetry" }
+          },
+          {
+            "key": "telemetry.sdk.language",
+            "value": { "stringValue": "nodejs" }
+          },
+          {
+            "key": "telemetry.sdk.version",
+            "value": { "stringValue": "2.0.1" }
+          }
+        ]
+      },
+      "scopeLogs": [
+        {
+          "scope": {
+            "name": "@opentelemetry/instrumentation-pino",
+            "version": "0.50.0"
+          },
+          "logRecords": [
+            {
+              "observedTimeUnixNano": "1757880231241000000",
+              "timeUnixNano": "1757880231241000000",
+              "traceId": "ba613761daf4673f8df721dac9e7813d",
+              "spanId": "f5ec0578ff3e6ab0",
+              "flags": 1,
+              "severityText": "warning",
+              "severityNumber": 13,
+              "body": {
+                "stringValue": "failed to get product recommendations: connection refused to 10.100.112.77:8080"
+              },
+              "attributes": [
+                {
+                  "key": "severity",
+                  "value": { "stringValue": "warning" }
+                },
+                {
+                  "key": "http.req.id",
+                  "value": { "stringValue": "09fae84d-acbe-483d-bec8-333292b224b3" }
+                },
+                {
+                  "key": "http.req.method",
+                  "value": { "stringValue": "GET" }
+                },
+                {
+                  "key": "http.req.path",
+                  "value": { "stringValue": "/product/LS4PSXUNUM" }
+                },
+                {
+                  "key": "session",
+                  "value": { "stringValue": "80a86e52-5781-44b3-b728-31a305f4fdc4" }
+                },
+                {
+                  "key": "log_id",
+                  "value": { "stringValue": "generated-log-id-1234" }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

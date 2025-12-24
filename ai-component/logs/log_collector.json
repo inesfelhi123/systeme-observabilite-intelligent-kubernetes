@@ -1,0 +1,255 @@
+{
+  "resourceLogs": [
+    {
+      "resource": {
+        "attributes": [
+          {
+            "key": "process.pid",
+            "value": {
+              "intValue": "1"
+            }
+          },
+          {
+            "key": "process.executable.name",
+            "value": {
+              "stringValue": "node"
+            }
+          },
+          {
+            "key": "process.executable.path",
+            "value": {
+              "stringValue": "/usr/bin/node"
+            }
+          },
+          {
+            "key": "process.command_args",
+            "value": {
+              "arrayValue": {
+                "values": [
+                  {
+                    "stringValue": "/usr/bin/node"
+                  },
+                  {
+                    "stringValue": "/usr/src/app/index.js"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "key": "process.runtime.version",
+            "value": {
+              "stringValue": "20.15.1"
+            }
+          },
+          {
+            "key": "process.runtime.name",
+            "value": {
+              "stringValue": "nodejs"
+            }
+          },
+          {
+            "key": "process.runtime.description",
+            "value": {
+              "stringValue": "Node.js"
+            }
+          },
+          {
+            "key": "process.command",
+            "value": {
+              "stringValue": "/usr/src/app/index.js"
+            }
+          },
+          {
+            "key": "service.instance.id",
+            "value": {
+              "stringValue": "86e67bd3-bfe9-45b5-afe7-6e2816f290d2"
+            }
+          },
+          {
+            "key": "os.type",
+            "value": {
+              "stringValue": "linux"
+            }
+          },
+          {
+            "key": "os.version",
+            "value": {
+              "stringValue": "6.6.87.2-microsoft-standard-WSL2"
+            }
+          },
+          {
+            "key": "host.name",
+            "value": {
+              "stringValue": "paymentservice-546bbbbd75-5x78k"
+            }
+          },
+          {
+            "key": "host.arch",
+            "value": {
+              "stringValue": "amd64"
+            }
+          },
+          {
+            "key": "k8s.container.name",
+            "value": {
+              "stringValue": "server"
+            }
+          },
+          {
+            "key": "k8s.deployment.name",
+            "value": {
+              "stringValue": "paymentservice"
+            }
+          },
+          {
+            "key": "k8s.namespace.name",
+            "value": {
+              "stringValue": "default"
+            }
+          },
+          {
+            "key": "k8s.node.name",
+            "value": {
+              "stringValue": "minikube"
+            }
+          },
+          {
+            "key": "k8s.pod.name",
+            "value": {
+              "stringValue": "paymentservice-546bbbbd75-5x78k"
+            }
+          },
+          {
+            "key": "k8s.replicaset.name",
+            "value": {
+              "stringValue": "paymentservice-546bbbbd75"
+            }
+          },
+          {
+            "key": "service.namespace",
+            "value": {
+              "stringValue": "default"
+            }
+          },
+          {
+            "key": "service.version",
+            "value": {
+              "stringValue": "v0.10.3"
+            }
+          },
+          {
+            "key": "service.name",
+            "value": {
+              "stringValue": "paymentservice"
+            }
+          },
+          {
+            "key": "container.id",
+            "value": {
+              "stringValue": "1296f180de8bc979b1c35f49e635906bf52c98904f1d599c3134c8c6b3b49535"
+            }
+          },
+          {
+            "key": "telemetry.sdk.language",
+            "value": {
+              "stringValue": "nodejs"
+            }
+          },
+          {
+            "key": "telemetry.sdk.name",
+            "value": {
+              "stringValue": "opentelemetry"
+            }
+          },
+          {
+            "key": "telemetry.sdk.version",
+            "value": {
+              "stringValue": "2.0.1"
+            }
+          },
+          {
+            "key": "collector_id",
+            "value": {
+              "stringValue": "my-collector-id"
+            }
+          }
+        ]
+      },
+      "scopeLogs": [
+        {
+          "scope": {
+            "name": "@opentelemetry/instrumentation-pino",
+            "version": "0.50.0"
+          },
+          "logRecords": [
+            {
+              "observedTimeUnixNano": "1757880231241000000",
+              "timeUnixNano": "1757880231241000000",
+              "traceId": "ba613761daf4673f8df721dac9e7813d",
+              "spanId": "f5ec0578ff3e6ab0",
+              "flags": 1,
+              "severityText": "info",
+              "severityNumber": 9,
+              "body": {
+                "stringValue": "PaymentService#Charge invoked with request {\"amount\":{\"currency_code\":\"CAD\",\"units\":\"60\",\"nanos\":150694380},\"credit_card\":{\"credit_card_number\":\"4616438951047547\",\"credit_card_cvv\":143,\"credit_card_expiration_year\":2054,\"credit_card_expiration_month\":7}}"
+              },
+              "attributes": [
+                {
+                  "key": "severity",
+                  "value": {
+                    "stringValue": "info"
+                  }
+                },
+                {
+                  "key": "name",
+                  "value": {
+                    "stringValue": "paymentservice-server"
+                  }
+                },
+                {
+                  "key": "log_id",
+                  "value": {
+                    "stringValue": "63e8647c-a94b-4c47-9751-2f308c08485f"
+                  }
+                }
+              ]
+            },
+            {
+              "observedTimeUnixNano": "1757880231241000000",
+              "timeUnixNano": "1757880231241000000",
+              "traceId": "ba613761daf4673f8df721dac9e7813d",
+              "spanId": "f5ec0578ff3e6ab0",
+              "flags": 1,
+              "severityText": "info",
+              "severityNumber": 9,
+              "body": {
+                "stringValue": "Transaction processed: visa ending 7547 Amount: CAD60.150694380"
+              },
+              "attributes": [
+                {
+                  "key": "severity",
+                  "value": {
+                    "stringValue": "info"
+                  }
+                },
+                {
+                  "key": "name",
+                  "value": {
+                    "stringValue": "paymentservice-charge"
+                  }
+                },
+                {
+                  "key": "log_id",
+                  "value": {
+                    "stringValue": "b223b0fb-50c9-4ef9-8733-af70afbb8d0a"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

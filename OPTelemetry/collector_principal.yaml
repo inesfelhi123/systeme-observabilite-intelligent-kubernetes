@@ -1,0 +1,90 @@
+apiVersion: opentelemetry.io/v1beta1
+kind: OpenTelemetryCollector
+metadata:
+  name: collector-principal
+  namespace: default
+spec:
+  mode: deployment
+  config:
+    receivers:
+      otlp:
+        protocols:
+          grpc: {}
+          http: {}
+
+    processors:
+      resource:
+        attributes:
+          - key: collector_id
+            value: "my-collector-id"
+            action: insert
+
+      transform:
+        error_mode: ignore
+        log_statements:
+          - context: log
+            # Condition CRUCIALE : n'ajouter un log_id QUE s'il n'existe pas déjà
+            conditions:
+              - attributes["log_id"] == nil
+            statements:
+              - set(attributes["log_id"], UUID())
+
+    exporters:
+      # Exporter vers Grafana/Loki
+      otlp:
+        endpoint: otel-lgtm.default.svc.cluster.local:4317
+        compression: none
+        tls:
+          insecure: true
+
+      # Exporter vers le microservice AI en JSON
+      otlphttp/kafka-gateway:
+        endpoint: http://kafka-gateway.default.svc.cluster.local:8000
+        tls:
+          insecure: true
+        compression: none
+        headers:
+          Content-Type: application/json
+        encoding: json
+
+    service:
+      pipelines:
+        traces:
+          receivers: [otlp]
+          processors: [resource]
+          exporters: [otlp]
+
+        metrics:
+          receivers: [otlp]
+          processors: [resource]
+          exporters: [otlp]
+
+        # Tous les logs vers Loki/Grafana
+        logs/all-to-lgtm:
+          receivers: [otlp]
+          processors: [resource, transform]
+          exporters: [otlp]
+
+        # Tous les logs vers Kafka-Gateway
+        logs/all-to-kafka-gateway:
+          receivers: [otlp]
+          processors: [resource, transform]
+          exporters: [otlphttp/kafka-gateway]
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: otel-collector2
+  namespace: default
+spec:
+  selector:
+    app.kubernetes.io/name: collector-principal-collector
+  ports:
+    - name: grpc
+      port: 4317
+      targetPort: 4317
+    - name: http
+      port: 4318
+      targetPort: 4318
+  type: ClusterIP

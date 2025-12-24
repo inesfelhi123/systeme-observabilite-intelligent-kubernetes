@@ -1,0 +1,40 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: kafka-gateway
+  labels:
+    app: kafka-gateway
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: kafka-gateway
+  template:
+    metadata:
+      labels:
+        app: kafka-gateway
+    spec:
+      containers:
+        - name: kafka-gateway
+          image: projet2025-kafka-gateway2:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8000
+          env:
+            - name: KAFKA_BROKER
+              value: "kafka:9092"  
+            - name: KAFKA_TOPIC
+              value: "logs-topic"   
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: kafka-gateway
+spec:
+  selector:
+    app: kafka-gateway
+  ports:
+    - name: http
+      port: 8000
+      targetPort: 8000
+  type: ClusterIP

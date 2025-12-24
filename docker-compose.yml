@@ -1,0 +1,48 @@
+services:
+  zookeeper:
+    image: bitnami/zookeeper:3.9
+    container_name: zookeeper
+    ports:
+      - "2181:2181"
+    environment:
+      - ALLOW_ANONYMOUS_LOGIN=yes
+
+  kafka:
+    image: bitnami/kafka:3.5
+    container_name: kafka
+    ports:
+      - "9092:9092"
+      - "29092:29092"  # listener externe
+    environment:
+      - KAFKA_BROKER_ID=1
+      - KAFKA_ZOOKEEPER_CONNECT=zookeeper:2181
+      - KAFKA_LISTENERS=PLAINTEXT://:9092,EXTERNAL://:29092
+      - KAFKA_ADVERTISED_LISTENERS=PLAINTEXT://kafka:9092,EXTERNAL://localhost:29092
+      - KAFKA_LISTENER_SECURITY_PROTOCOL_MAP=PLAINTEXT:PLAINTEXT,EXTERNAL:PLAINTEXT
+      - KAFKA_INTER_BROKER_LISTENER_NAME=PLAINTEXT
+      - ALLOW_PLAINTEXT_LISTENER=yes
+    depends_on:
+      - zookeeper
+
+  kafka-gateway:
+    build: ./kafka-log-gateway
+    container_name: kafka-gateway
+    environment:
+      - KAFKA_BROKER=kafka:9092   # utilise le listener interne pour la communication entre conteneurs
+      - KAFKA_TOPIC=test-logs
+    ports:
+      - "8000:8000"
+    depends_on:
+      - kafka
+
+  ai-microservice:
+    build: ./ai-log-analyzer-devops
+    container_name: ai-microservice
+    environment:
+      - KAFKA_BROKER=kafka:9092
+      - KAFKA_TOPIC=test-logs
+      - COLLECTOR_URL=http://host.docker.internal:4318/v1/logs  # pour que ton microservice Docker puisse atteindre le collector local
+    ports:
+      - "5000:5000"
+    depends_on:
+      - kafka

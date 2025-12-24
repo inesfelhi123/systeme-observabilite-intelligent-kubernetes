@@ -1,0 +1,40 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ai-microservice
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: ai-microservice
+  template:
+    metadata:
+      labels:
+        app: ai-microservice
+    spec:
+      containers:
+        - name: ai-microservice
+          image: ai-component:latest
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 5000
+          env:
+            - name: KAFKA_BROKER
+              value: "kafka:9092"
+            - name: KAFKA_TOPIC
+              value: "logs-topic"
+            - name: COLLECTOR_URL
+              value: "http://my-collector-collector.default.svc.cluster.local:4318/v1/logs"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ai-microservice
+spec:
+  selector:
+    app: ai-microservice
+  ports:
+    - protocol: TCP
+      port: 5000
+      targetPort: 5000
+  type: ClusterIP
