@@ -50,9 +50,8 @@ Le système suit une architecture de pipeline modulaire :
 5. Le **Composant IA** consomme les logs, les analyse avec des LLMs et génère des suggestions
 6. Le **Collecteur de Logs IA** reçoit les logs enrichis du composant IA et les envoie à Loki
 7. **Grafana** fournit une visualisation unifiée des logs et des suggestions générées par l'IA
-```
+
 ![Architecture du projet](architecture.png)
-```
 
 ## 🛠️ Technologies
 
